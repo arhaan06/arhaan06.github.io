@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Arhaan Singh</title>
+<meta name="claude:search" content="Mechanical engineering portfolio website for Arhaan Singh. Nine projects in robotics hardware and design for manufacturing, with CAD renders, key numbers, personal role and an interactive stereo camera geometry diagram. Slate, white and red one-page site with a toolkit and contact section.">
+<meta name="description" content="Arhaan Singh, Mechanical Engineering at the University of Illinois Urbana-Champaign. Robotics hardware, mechanical design and manufacturing projects. Looking for summer 2027 internships.">
+<meta property="og:title" content="Arhaan Singh, mechanical engineering portfolio">
+<meta property="og:description" content="Nine projects, from robot hardware to parts planned for production.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23b92f26'/%3E%3Cpath d='M7 6l9 20 9-20' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..750&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to projects</a>
+
+<header>
+  <a class="name" href="#top">Arhaan Singh</a>
+  <nav aria-label="Main">
+    <a href="#work">Projects</a>
+    <a href="#toolkit">Toolkit</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="intro">
+    <h1>Arhaan Singh</h1>
+    <p class="lead">I’m a junior in Mechanical Engineering at the University of Illinois Urbana-Champaign, and I want to design humanoid and legged robots.</p>
+    <p>Looking for a summer 2027 internship in robotics hardware, mechatronics or mechanical design.</p>
+    <p class="actions">
+      <a class="button" href="#work">See the projects</a>
+      <a class="button line" href="Arhaan-Singh-ME-Portfolio.pdf" download>Download PDF</a>
+    </p>
+  </div>
+  <img src="images/camera-mount.webp" width="858" height="700" fetchpriority="high" alt="CAD render of an aluminum stereo camera mount with two open camera frames angled inward at 28 degrees">
+</section>
+
+<nav class="index" aria-label="All projects">
+  <div>
+    <h2>Robotics and mechatronics</h2>
+    <a href="#camera-mount">Stereo camera mount</a>
+    <a href="#drone">Quadcopter frame</a>
+    <a href="#ignition">Ignition circuit</a>
+    <a href="#powercharge">PowerCharge hub</a>
+  </div>
+  <div>
+    <h2>Design for manufacturing</h2>
+    <a href="#valve">Bronze valve body</a>
+    <a href="#ring-case">Snap-fit ring case</a>
+    <a href="#stand">Flat-pack display stand</a>
+    <a href="#moldflow">Injection gate study</a>
+    <a href="#orientation">Print orientation study</a>
+  </div>
+</nav>
+
+<div id="work">
+
+<article id="camera-mount" class="lab">
+  <div class="text">
+    <h2>A stereo camera mount for the SIGRobotics OMX arm</h2>
+    <p class="meta">SIGRobotics, robot vision hardware</p>
+    <p>I redesigned the arm’s camera mount to carry a stereo pair. Each camera frame is angled 28° inward so the two views overlap on the arm’s work area. The base and frames are designed to be machined from 6061-T6 aluminum (estimated).</p>
+    <p class="role"><b>My role</b> Drove the redesign in Fusion 360: set the toe-in for stereo overlap, and laid out the base and camera frames for clean assembly.</p>
+  </div>
+  <figure class="rig">
+    <svg viewBox="0 0 400 222" role="img" aria-label="Top view of two cameras 120 millimeters apart, with their optical axes meeting in front of them">
+      <path class="dim" d="M140 14H260M140 8v12M260 8v12"/>
+      <text x="200" y="9" text-anchor="middle">about 120 mm</text>
+      <path class="base" d="M124 34H276"/>
+      <g id="camL" class="cam"><rect x="-17" y="-9" width="34" height="18" rx="2"/><rect x="-7" y="9" width="14" height="7"/></g>
+      <g id="camR" class="cam"><rect x="-17" y="-9" width="34" height="18" rx="2"/><rect x="-7" y="9" width="14" height="7"/></g>
+      <path id="axes" class="axis" d="M140 34L200 147L260 34"/>
+      <path id="depth" class="dim" d="M320 34V147M314 34h12M314 147h12"/>
+      <circle id="meet" cx="200" cy="147" r="6"/>
+      <text id="depthText" x="332" y="95">113 mm</text>
+    </svg>
+    <label for="toe">Toe-in per camera <output id="toeOut" for="toe">28°</output></label>
+    <input id="toe" type="range" min="20" max="45" value="28">
+    <figcaption id="toeNote" aria-live="polite">As designed: the views meet about 113 mm from the baseline. Drag to see why the angle matters.</figcaption>
+  </figure>
+</article>
+
+<article id="drone" class="wide">
+  <figure>
+    <img src="images/drone.webp" width="966" height="678" loading="lazy" alt="CAD assembly of a carbon-fiber quadcopter with four red propellers and a central electronics stack">
+  </figure>
+  <div class="text">
+    <h2>A quadcopter frame for the ASME Drone Umbrella</h2>
+    <p class="meta">ASME Drone Umbrella, aerial robotics</p>
+    <p>A compact carbon-fiber frame laid out around four EX1103 brushless motors, with the flight electronics stacked at the center.</p>
+    <dl>
+      <div><dt>~3.3 : 1</dt><dd>thrust-to-weight at about 85 g all-up (estimated)</dd></div>
+      <div><dt>~110 mm</dt><dd>motor-to-motor wheelbase for 2.5 in props (estimated)</dd></div>
+    </dl>
+    <p class="role"><b>My role</b> Designed the frame in Fusion 360 and integrated motors, props and the flight stack into one compact, balanced layout.</p>
+  </div>
+</article>
+
+<div class="pair">
+<article id="ignition">
+  <figure><img src="images/ignition.webp" width="1200" height="1397" loading="lazy" alt="Ignition circuit wired on a breadboard on a lab bench"></figure>
+  <h2>An ignition-system circuit, built and tested on a breadboard</h2>
+  <p class="meta">ECE 110, circuits</p>
+  <p>Built from ICs, two trimmer potentiometers and discrete parts, then tested on the bench.</p>
+  <dl>
+    <div><dt>&lt;50 ms</dt><dd>from trigger to LED firing indication (estimated)</dd></div>
+    <div><dt>~9 V</dt><dd>barrel-jack supply to the board (estimated)</dd></div>
+  </dl>
+  <p class="role"><b>My role</b> Built, wired and debugged the circuit end to end, tuning it until it fired reliably.</p>
+</article>
+
+<article id="powercharge">
+  <figure><img src="images/powercharge-exploded.webp" width="857" height="974" loading="lazy" alt="Exploded CAD view of the PowerCharge hub showing case, battery, wireless coil and top cover"></figure>
+  <h2>PowerCharge: a modular charging hub, from interviews to drawings</h2>
+  <p class="meta">ME 170, team of 4, spring 2026</p>
+  <p>Interviews at Grainger Library kept surfacing the same complaint: cables everywhere. We designed one hub with a detachable power bank, wireless coil, swappable tips, an LCD and a folding plug, using H7/f7 clearance fits on the hinges and plug linkage.</p>
+  <dl>
+    <div><dt>100 + 30 W</dt><dd>USB-C and power-bank output at once</dd></div>
+    <div><dt>$37.70</dt><dd>estimated build cost against a $110 price</dd></div>
+  </dl>
+  <p class="role"><b>My role</b> Drove early concept sketching, produced the battery part drawing and wrote key sections of the final report.</p>
+  <details><summary>View the section drawing</summary><img src="images/powercharge-drawing.webp" width="1034" height="800" loading="lazy" alt="Power bank assembly drawing with section view and parts list"></details>
+</article>
+</div>
+
+<article id="valve" class="wide dark">
+  <figure class="two">
+    <img src="images/valve.webp" width="937" height="684" loading="lazy" alt="CAD model of a flanged bronze valve body">
+    <img src="images/sand-mold.webp" width="894" height="660" loading="lazy" alt="Section through the sand mold showing sprue, runner and core">
+  </figure>
+  <div class="text">
+    <h2>Sand-cast bronze valve body: a production plan for 435 pours</h2>
+    <p class="meta">ME 270 factory order 1, team of 4, September 2026</p>
+    <p>Sand casting beat a $45,000 die-cast mold at this volume. We sized the gating for laminar flow (Re = 1,900), scaled the mold 4.5% for shrinkage, and planned 435 pours to cover an 8% reject rate.</p>
+    <dl>
+      <div><dt>14.2 s</dt><dd>fill time, under the 17.5 s fastest solidification</dd></div>
+      <div><dt>$287.67</dt><dd>cost per unit</dd></div>
+      <div><dt>55 days</dt><dd>lead time, set by milling at 8 parts a day</dd></div>
+    </dl>
+    <p class="role"><b>My role</b> Led process research: justified sand casting over die casting, set the 1,100 °C pour and mold venting, and turned QC and machine-shop interviews into design decisions.</p>
+  </div>
+</article>
+
+<article id="ring-case" class="wide flip">
+  <figure class="two">
+    <img src="images/ring-case-print.webp" width="691" height="756" loading="lazy" alt="White 3D-printed ring case prototype, open on a wooden desk">
+    <img src="images/ring-case-cad.webp" width="1154" height="893" loading="lazy" alt="Final CAD of the hinged ring case with initials embossed on the lid">
+  </figure>
+  <div class="text">
+    <h2>Hinged ABS snap-fit ring case: 20 sketches to a tested print</h2>
+    <p class="meta">ME 270 factory order 2, team of 4, October 2026</p>
+    <p>The case suspends a ring box at least 3.175 mm from every wall. Pugh matrices took 20 concepts to 10 sketches, 5 CAD models and one prototype.</p>
+    <dl>
+      <div><dt>20 cycles</dt><dd>of snap and release with no cracks at the beam root</dd></div>
+      <div><dt>0.430 in</dt><dd>max hook thickness to stay at half of ABS’s 1.5% strain limit</dd></div>
+      <div><dt>$326.88</dt><dd>per unit for 500, done in 37 days</dd></div>
+    </dl>
+    <p class="role"><b>My role</b> Shaped the design from ideation sketches through refined drawings and CAD, and wrote the executive summary, requirements, 29-element PDS and design rationale.</p>
+  </div>
+</article>
+
+<article id="stand" class="wide">
+  <figure class="two">
+    <img src="images/stand-cad.webp" width="848" height="807" loading="lazy" alt="CAD model of a four-panel acrylic display stand with finger joints">
+    <img src="images/stand-cardboard.webp" width="808" height="1436" loading="lazy" alt="Cardboard fit-check model of the display stand">
+    <img class="nest" src="images/stand-nest.webp" width="1215" height="325" loading="lazy" alt="Nesting layout with seven panels on each 12 by 24 inch sheet">
+  </figure>
+  <div class="text">
+    <h2>Tool-free acrylic display stand, designed for 50,000 flat-packs</h2>
+    <p class="meta">ME 270 factory order 3, team of 4, November 2026</p>
+    <p>Four laser-cut ⅛ in panels lock with 20 finger joints and no glue. We sized fingers and notches around a 0.25 mm kerf and ±0.1 mm sheet variation so they fit snugly at either extreme.</p>
+    <dl>
+      <div><dt>$7.48</dt><dd>per unit at 50,000, down from $11.76 for one</dd></div>
+      <div><dt>78.56%</dt><dd>sheet nesting efficiency</dd></div>
+      <div><dt>96.45%</dt><dd>pallet use across 24 pallets</dd></div>
+    </dl>
+    <p class="role"><b>My role</b> Generated design concepts, wrote the 29-element PDS, and built the bill of materials that scales one kit to 28,572 sheets.</p>
+  </div>
+</article>
+
+<article id="moldflow" class="study">
+  <div class="text">
+    <h2>A center gate fixes what the runner design broke</h2>
+    <p class="meta">ME 270 lab 6, individual analysis, December 2026</p>
+    <p>I simulated a part in Autodesk Moldflow Insight. Its three one-sided gates gave unbalanced fill, air traps and weak weld lines. I traced each defect to its cause and showed that a center gate in the best-gate zone fixes them.</p>
+    <p class="role"><b>My role</b> Diagnosed three molding defects to root cause, validated the fix in simulation and built the team’s spiral-flow charts.</p>
+  </div>
+  <div class="stack">
+    <figure>
+      <div class="pan" tabindex="0" role="group" aria-label="Three-gate fill plot, scrolls sideways on small screens"><img src="images/moldflow-three.webp" width="1304" height="310" loading="lazy" alt="Fill-time plot with three gates on one side; the far rim fills last"></div>
+      <figcaption><b>Before: three one-sided gates.</b> The far rim fills last, with several weld lines.</figcaption>
+    </figure>
+    <figure>
+      <img src="images/moldflow-center.webp" width="960" height="580" loading="lazy" alt="Fill-time plot with one center gate; both ends fill evenly">
+      <figcaption><b>After: one center gate.</b> Both ends finish together in 0.774 s, with one weld line left. The controller shell showed no short shot, with switchover at 80.9 MPa.</figcaption>
+    </figure>
+  </div>
+</article>
+
+<article id="orientation" class="study">
+  <div class="text">
+    <h2>Print orientation cut a 153-hour print to 42 hours</h2>
+    <p class="meta">ME 270 lab 3, individual, October 2026</p>
+    <p>I modeled a mushroom lamp in Fusion 360 and sliced it upright, inverted and tilted in Cura for an Ultimaker S5, at 0.15 mm layers and 25% infill. Flipping it puts the wide cap on the plate and drops most of the support.</p>
+    <p class="role"><b>Trade-off I accepted</b> Support marks land on the visible cap, so it needs cleanup after printing.</p>
+  </div>
+  <div class="compare">
+    <figure>
+      <img src="images/lamp-upright.webp" width="998" height="785" loading="lazy" alt="Cura preview of the lamp upright, surrounded by a large column of support">
+      <figcaption><b>Upright</b>
+        <span class="bar"><i style="width:100%"></i></span>153 h 12 min
+        <span class="bar"><i style="width:100%"></i></span>1,263 g</figcaption>
+    </figure>
+    <figure>
+      <img src="images/lamp-inverted.webp" width="997" height="784" loading="lazy" alt="Cura preview of the lamp inverted, with the cap on the plate and little support">
+      <figcaption><b>Inverted, chosen</b>
+        <span class="bar win"><i style="width:27.6%"></i></span>42 h 13 min, 72.4% less time
+        <span class="bar win"><i style="width:46.5%"></i></span>587 g, 53.5% less material</figcaption>
+    </figure>
+  </div>
+</article>
+</div>
+
+<section id="toolkit">
+  <h2>What I can pick up and use on day one</h2>
+  <div class="tools">
+    <div><h3>Design and CAD</h3><ul><li>Fusion 360 and SolidWorks</li><li>Drawings with GD&amp;T and fit tolerances (H7/f7)</li><li>PDS, concept sketching and Pugh matrices</li></ul></div>
+    <div><h3>Analysis</h3><ul><li>Autodesk Moldflow Insight</li><li>Fill and solidification checks (Reynolds, Chvorinov)</li><li>Snap-fit strain, DFA timing, aPriori costing</li></ul></div>
+    <div><h3>Manufacturing</h3><ul><li>Sand casting and injection-molding design</li><li>FDM printing in Cura</li><li>Laser cutting with kerf compensation, nesting, cost and schedule models</li></ul></div>
+    <div><h3>Electronics and code</h3><ul><li>Breadboard circuit build and debug</li><li>C++</li></ul></div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Let’s build robots together.</h2>
+  <div>
+    <p>I’m open to roles in the US, India, the UAE or remote. I’m based in Champaign, IL and Dubai.</p>
+    <p class="mail"><a href="mailto:arhaans2@illinois.edu">arhaans2@illinois.edu</a></p>
+    <button id="copy" class="button line" type="button">Copy email</button>
+  </div>
+</section>
+</main>
+
+<footer><span>Arhaan Singh, 2026</span><a href="#top">Back to top</a></footer>
+<script src="script.js"></script>
+</body>
+</html>
